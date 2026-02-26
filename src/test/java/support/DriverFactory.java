@@ -18,16 +18,22 @@ public class DriverFactory {
 
         ChromeOptions options = new ChromeOptions();
 
-        // Disable browser popups
+        // Common options
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-infobars");
         options.addArguments("--disable-save-password-bubble");
         options.addArguments("--disable-features=PasswordLeakDetection");
-        options.addArguments("--start-maximized");
         options.addArguments("--incognito");
+
+        // Required for Linux CI execution
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
 
         if ("true".equalsIgnoreCase(headless)) {
             options.addArguments("--headless=new");
+            options.addArguments("--window-size=1920,1080");
+        } else {
+            options.addArguments("--start-maximized");
         }
 
         driver = new ChromeDriver(options);
